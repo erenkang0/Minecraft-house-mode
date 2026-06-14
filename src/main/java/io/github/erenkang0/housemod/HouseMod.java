@@ -20,9 +20,12 @@ public class HouseMod implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		ModItems.initialize();
+		WandHandler.register();
+
 		CommandRegistrationCallback.EVENT.register(
 				(dispatcher, registryAccess, environment) -> HouseCommand.register(dispatcher));
 
-		LOGGER.info("House Mod loaded — type /house in game to build.");
+		LOGGER.info("House Mod loaded — /house to build, /house wand for the Builder's Wand.");
 	}
 }

@@ -6,12 +6,14 @@ house instantly with a single command. Pick a style — **wood**, **stone**,
 you, oriented to the way you are facing: a pitched (gabled) roof, a working
 door, glass windows, lanterns, and a furnished interior (bed, chest, furnace,
 crafting table, and bookshelves). Changed your mind? `/house undo` puts the
-terrain back exactly as it was.
+terrain back exactly as it was. A set of **Builder's Wands** adds free-form
+building too — fences, bridges, walls, platforms, rooms, towers, and an eraser.
 
 ```
 /house
 /house sandstone
 /house brick 11 9 6
+/house wand
 /house undo
 ```
 
@@ -97,22 +99,51 @@ so stand where you want the front door and look toward the open space.
 * Full **undo** — every block the build replaced is remembered, so `/house undo`
   restores the original terrain (the last 8 builds per player are kept).
 
+## Builder's Wands
+
+The mod also adds seven **Builder's Wands** — one per operation — for free-form
+building. Get them with `/house wand`, or grab them from the **House Mod**
+creative tab (press <kbd>E</kbd> in creative mode).
+
+**Controls (while holding a wand):**
+
+| Action | Effect |
+| --- | --- |
+| Left-click a block | Set **point A** |
+| Right-click a block | Set **point B** and build |
+| Sneak + left-click | Cycle the build material |
+
+**The wands:**
+
+| Wand | What it builds between A and B |
+| --- | --- |
+| 🟩 Fence Wand | A fence around the rectangle (enclose an area) |
+| 🟧 Bridge Wand | A flat 3-wide walkway with railings, A → B |
+| ⬜ Wall Wand | A vertical wall along the A → B line |
+| 🟦 Floor Wand | A flat platform filling the rectangle |
+| 🟪 Room Wand | A hollow room (walls, floor, ceiling) |
+| 🟥 Tower Wand | A 3×3 watchtower rising from A |
+| 🩷 Clear Wand | Erases everything in the box to air |
+
+Every wand build is undoable with `/house undo`, and oversized selections are
+rejected for safety.
+
 ## How it works
 
-The mod is tiny and entirely server-side:
+The mod has two parts — a server-side build engine and the client assets for the
+wand items:
 
-| File                  | Responsibility                                           |
-| --------------------- | -------------------------------------------------------- |
-| `HouseMod.java`       | Mod entry point; registers the command via Fabric's `CommandRegistrationCallback`. |
-| `HouseCommand.java`   | Defines the `/house` Brigadier command tree (styles, size, `undo`, `styles`) and reads the player's position/facing. |
-| `HouseBuilder.java`   | Places the blocks (foundation, walls, gabled roof, door, furniture) in a coordinate frame relative to the player. |
-| `HouseType.java`      | The wood/stone/brick/sandstone material palettes.        |
-| `StructureWriter.java`| Writes blocks while recording the previous state of every changed cell. |
-| `BuildRecord.java`    | An undoable snapshot of one build; restores the original blocks. |
-| `HouseHistory.java`   | Keeps the last few builds per player for `/house undo`.  |
-
-Because it only uses vanilla blocks and commands, there are no custom items,
-models, or textures to maintain.
+| File | Responsibility |
+| --- | --- |
+| `HouseMod.java` | Entry point; registers items, the wand handler, and the `/house` command. |
+| `HouseCommand.java` | The `/house` Brigadier command tree (styles, size, `undo`, `styles`, `wand`). |
+| `HouseBuilder.java` / `HouseType.java` | Builds the houses (foundation, walls, gabled roof, door, furniture) from the material palettes. |
+| `StructureWriter.java` | Writes blocks while recording the previous state of every changed cell. |
+| `BuildRecord.java` / `HouseHistory.java` | Undo snapshots and per-player history, shared by houses *and* wands. |
+| `ModItems.java` | Registers the seven wand items and the "House Mod" creative tab. |
+| `WandItem.java` / `WandMode.java` / `WandSession.java` | A wand bound to one operation, plus per-player selection state. |
+| `WandHandler.java` | Turns left/right clicks into point selections and builds. |
+| `WandBuilder.java` | Implements the seven wand operations. |
 
 ## Targeting a different version
 

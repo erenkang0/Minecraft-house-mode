@@ -16,6 +16,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 
 /**
  * Registers and handles the {@code /house} command.
@@ -57,6 +59,7 @@ public final class HouseCommand {
 		}
 		root.then(Commands.literal("undo").executes(HouseCommand::undo));
 		root.then(Commands.literal("styles").executes(HouseCommand::listStyles));
+		root.then(Commands.literal("wand").executes(HouseCommand::giveWand));
 
 		dispatcher.register(root);
 	}
@@ -122,5 +125,17 @@ public final class HouseCommand {
 		context.getSource().sendSuccess(
 				() -> Component.literal("Available house styles: " + styles), false);
 		return HouseType.values().length;
+	}
+
+	private static int giveWand(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+		ServerPlayer player = context.getSource().getPlayerOrException();
+		for (Item wand : ModItems.WANDS) {
+			player.getInventory().add(new ItemStack(wand));
+		}
+		context.getSource().sendSuccess(() -> Component.literal(
+				"You received the Builder's Wands (also in the House Mod creative tab). "
+						+ "Left-click = point A, right-click = point B + build, "
+						+ "sneak+left-click = change material."), false);
+		return ModItems.WANDS.size();
 	}
 }
