@@ -1,0 +1,29 @@
+{
+	"schemaVersion": 1,
+	"id": "housemod",
+	"version": "${version}",
+	"name": "House Mod",
+	"description": "Instantly build fully-furnished houses with a single command. Pick wood, stone, or brick and choose the size.",
+	"authors": [
+		"erenkang0"
+	],
+	"contact": {
+		"homepage": "https://github.com/erenkang0/minecraft-house-mode",
+		"sources": "https://github.com/erenkang0/minecraft-house-mode",
+		"issues": "https://github.com/erenkang0/minecraft-house-mode/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/housemod/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"io.github.erenkang0.housemod.HouseMod"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~26.1",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
