@@ -52,10 +52,10 @@ public final class WandHandler {
 		WandSession session = session(player.getUUID());
 		if (player.isShiftKeyDown()) {
 			session.cycleMaterial();
-			actionBar(player, "Material: " + WandBuilder.materialName(session.materialIndex()));
+			message(player, "Material: " + WandBuilder.materialName(session.materialIndex()));
 		} else {
 			session.setPosA(pos.immutable());
-			actionBar(player, wand.mode().displayName + " — point A " + format(pos));
+			message(player, wand.mode().displayName + " — point A " + format(pos));
 		}
 		return InteractionResult.SUCCESS;
 	}
@@ -71,7 +71,7 @@ public final class WandHandler {
 		WandSession session = session(player.getUUID());
 		session.setPosB(pos.immutable());
 		if (session.posA() == null) {
-			actionBar(player, "Set point A first (left-click a block).");
+			message(player, "Set point A first (left-click a block).");
 			return InteractionResult.SUCCESS;
 		}
 
@@ -79,12 +79,12 @@ public final class WandHandler {
 		BuildRecord record = WandBuilder.build(level, session.posA(), session.posB(),
 				wand.mode(), session.materialIndex());
 		if (record == null) {
-			actionBar(player, "Selection too large for " + wand.mode().displayName + ".");
+			message(player, "Selection too large for " + wand.mode().displayName + ".");
 			return InteractionResult.SUCCESS;
 		}
 
 		HouseHistory.record(player.getUUID(), record);
-		chat(player, "§a" + wand.mode().displayName + " built — " + record.size()
+		message(player, "§a" + wand.mode().displayName + " built — " + record.size()
 				+ " blocks. Use /house undo to revert.");
 		return InteractionResult.SUCCESS;
 	}
@@ -100,12 +100,8 @@ public final class WandHandler {
 		return SESSIONS.computeIfAbsent(id, key -> new WandSession());
 	}
 
-	private static void actionBar(Player player, String text) {
-		player.displayClientMessage(Component.literal(text), true);
-	}
-
-	private static void chat(Player player, String text) {
-		player.displayClientMessage(Component.literal(text), false);
+	private static void message(Player player, String text) {
+		player.sendSystemMessage(Component.literal(text));
 	}
 
 	private static String format(BlockPos pos) {
