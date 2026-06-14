@@ -1,15 +1,18 @@
 # House Mod
 
 A small **Fabric** mod for Minecraft that lets you build a complete, furnished
-house instantly with a single command. Pick a style — **wood**, **stone**, or
-**brick** — choose a size, and the house appears in front of you, oriented to
-the way you are facing, complete with a doorway, windows, lighting, and some
-starter furniture.
+house instantly with a single command. Pick a style — **wood**, **stone**,
+**brick**, or **sandstone** — choose a size, and the house appears in front of
+you, oriented to the way you are facing: a pitched (gabled) roof, a working
+door, glass windows, lanterns, and a furnished interior (bed, chest, furnace,
+crafting table, and bookshelves). Changed your mind? `/house undo` puts the
+terrain back exactly as it was.
 
 ```
 /house
-/house stone
+/house sandstone
 /house brick 11 9 6
+/house undo
 ```
 
 ---
@@ -75,28 +78,38 @@ it with a permissions mod such as the Fabric Permissions API.
 | `/house wood`                    | Oak-plank house at the default size            |
 | `/house stone`                   | Stone-brick house                              |
 | `/house brick`                   | Brick house                                    |
+| `/house sandstone`               | Sandstone house                                |
 | `/house <style> <w> <d> <h>`     | Custom size (width 5–31, depth 5–31, height 4–12) |
+| `/house undo`                    | Revert your most recent house (restores the original blocks) |
+| `/house styles`                  | List the available styles                      |
 
 The house is placed a couple of blocks in front of you and always faces you,
 so stand where you want the front door and look toward the open space.
 
 ### What you get
 
-* Floor, four walls, corner pillars, and a flat roof in the chosen material.
-* A two-block doorway centred on the front wall.
+* A foundation, floor, four walls, and corner pillars in the chosen material.
+* A **pitched (gabled) roof** built from stairs, with a ridge and filled gable ends.
+* A real **door** facing outward, plus a short doorstep path.
 * Glass-pane windows along the side and back walls.
-* Two torches for light, plus a chest, crafting table, and furnace.
+* Two lanterns for light and a furnished interior: a **bed**, chest, furnace,
+  crafting table, and a stack of bookshelves.
+* Full **undo** — every block the build replaced is remembered, so `/house undo`
+  restores the original terrain (the last 8 builds per player are kept).
 
 ## How it works
 
 The mod is tiny and entirely server-side:
 
-| File                | Responsibility                                             |
-| ------------------- | --------------------------------------------------------- |
-| `HouseMod.java`     | Mod entry point; registers the command via Fabric's `CommandRegistrationCallback`. |
-| `HouseCommand.java` | Defines the `/house` Brigadier command tree and reads the player's position/facing. |
-| `HouseBuilder.java` | Places the blocks, working in a coordinate frame relative to the player. |
-| `HouseType.java`    | The wood/stone/brick material palettes.                   |
+| File                  | Responsibility                                           |
+| --------------------- | -------------------------------------------------------- |
+| `HouseMod.java`       | Mod entry point; registers the command via Fabric's `CommandRegistrationCallback`. |
+| `HouseCommand.java`   | Defines the `/house` Brigadier command tree (styles, size, `undo`, `styles`) and reads the player's position/facing. |
+| `HouseBuilder.java`   | Places the blocks (foundation, walls, gabled roof, door, furniture) in a coordinate frame relative to the player. |
+| `HouseType.java`      | The wood/stone/brick/sandstone material palettes.        |
+| `StructureWriter.java`| Writes blocks while recording the previous state of every changed cell. |
+| `BuildRecord.java`    | An undoable snapshot of one build; restores the original blocks. |
+| `HouseHistory.java`   | Keeps the last few builds per player for `/house undo`.  |
 
 Because it only uses vanilla blocks and commands, there are no custom items,
 models, or textures to maintain.
