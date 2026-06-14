@@ -25,8 +25,11 @@ import java.util.Locale;
  *   /house &lt;style&gt; &lt;w&gt; &lt;d&gt; &lt;h&gt;    a custom-sized house
  * </pre>
  *
- * <p>The command requires permission level 2 (operator / "Allow Cheats"),
- * which is the usual gate for world-editing commands.</p>
+ * <p>The command is available to any player. Minecraft 26.1's permissions
+ * overhaul removed {@code CommandSourceStack.hasPermission(int)}, so no
+ * built-in operator-level gate is applied here; server owners who want to
+ * restrict it can do so with a permissions mod such as the Fabric
+ * Permissions API.</p>
  */
 public final class HouseCommand {
 	private static final int DEFAULT_WIDTH = 7;
@@ -43,7 +46,6 @@ public final class HouseCommand {
 
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 		LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("house")
-				.requires(source -> source.hasPermission(2))
 				.executes(context -> build(context, HouseType.WOOD, DEFAULT_WIDTH, DEFAULT_DEPTH, DEFAULT_HEIGHT));
 
 		for (HouseType type : HouseType.values()) {

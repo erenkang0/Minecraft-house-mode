@@ -64,8 +64,10 @@ The finished mod jar is written to `build/libs/housemod-1.0.0.jar`.
 
 ## Usage
 
-The command needs permission level 2 — in single-player, enable **Allow
-Cheats**; on a server, run it as an operator.
+The command is available to any player. Minecraft 26.1's permissions overhaul
+removed the old operator-level gate API (`CommandSourceStack.hasPermission(int)`),
+so the command is ungated by default. On a multiplayer server you can restrict
+it with a permissions mod such as the Fabric Permissions API.
 
 | Command                          | What it does                                   |
 | -------------------------------- | ---------------------------------------------- |
