@@ -1,0 +1,10 @@
+{
+	"itemGroup.housemod": "House Mod",
+	"item.housemod.fence_wand": "Fence Wand",
+	"item.housemod.bridge_wand": "Bridge Wand",
+	"item.housemod.wall_wand": "Wall Wand",
+	"item.housemod.floor_wand": "Floor Wand",
+	"item.housemod.room_wand": "Room Wand",
+	"item.housemod.tower_wand": "Tower Wand",
+	"item.housemod.clear_wand": "Clear Wand"
+}
